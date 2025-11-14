@@ -1,0 +1,241 @@
+* {
+  box-sizing: border-box;
+}
+@font-face {
+  font-family: myFont;
+  src: url(./assets/fonts/JetBrainsMono-VariableFont_wght.ttf);
+  font-weight: bold;
+}
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  background: rgba(5, 3, 8, 0.944);
+  font-family: myFont;
+}
+.wrapper {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+h1 {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 18px;
+  margin: 0 0 30px;
+}
+.inner-wrapper {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+}
+.screen-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px 25px;
+  margin-bottom: 20px;
+}
+.screen-container h2 {
+  margin: 0;
+  font-size: 24px;
+  color: white;
+  letter-spacing: 1.1px;
+}
+.screen-container img {
+  width: 18px;
+}
+.settings {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 25px;
+  width: 100%;
+}
+.settings .characters-length {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.characters-length p {
+  margin: 0;
+  color: rgb(255, 255, 255);
+  font-size: 15px;
+}
+.characters-length h3 {
+  margin: 0;
+  color: rgb(175, 235, 175);
+  font-size: 25px;
+}
+.range {
+  width: 100%;
+  height: 7px;
+  border-radius: 2px;
+  background: rgba(34, 27, 40, 0.944);
+  outline: none;
+  -webkit-appearance: none;
+  margin: 20px 0;
+  cursor: pointer;
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 23px;
+  height: 23px;
+  border-radius: 100%;
+  background: rgb(255, 255, 255);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.range::-webkit-slider-thumb:hover {
+  background: rgba(34, 27, 40, 0.944);
+  border: 2px solid rgb(175, 235, 175);
+}
+.selector-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+}
+.selectors {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 7px 0;
+  cursor: pointer;
+}
+.selectors p {
+  margin: 0 0 0 20px;
+  color: rgb(255, 255, 255);
+  font-size: 15px;
+}
+.selector-container input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid white;
+  border-radius: 1px;
+  cursor: pointer;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+.selector-container input[type="checkbox"]:hover {
+  border-color: rgb(175, 235, 175);
+}
+.selector-container input[type="checkbox"]:checked {
+  background: rgb(175, 235, 175);
+  border-color: rgb(175, 235, 175);
+  position: relative;
+}
+.selector-container input[type="checkbox"]:checked::after {
+  content: url("/assets/images/icon-check.svg");
+  position: absolute;
+  top: 65%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.strength {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0;
+  padding: 20px 20px;
+  background: rgba(5, 3, 8, 0.944);
+}
+.strength p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+}
+.strength-bars {
+  display: flex;
+}
+.strength-bars p {
+  color: white;
+  margin-right: 5px;
+  font-size: 18px;
+}
+.bar {
+  width: 8px;
+  height: 20px;
+  border: 2px solid white;
+  margin-left: 5px;
+}
+.generate {
+  color: rgba(5, 3, 8, 0.944);
+  background: rgb(175, 235, 175);
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  font-family: myFont;
+  font-weight: 700;
+  padding: 20px;
+  letter-spacing: 1px;
+  border: 2px solid rgb(175, 235, 175);
+  transition: all 0.3s ease;
+}
+.generate div {
+  content: "➜";
+  color: red;
+  font-size: 14px;
+}
+.generate:hover {
+  background: transparent;
+  color: rgb(175, 235, 175);
+}
+@media screen and (max-width: 767px) {
+  .wrapper {
+    padding: 0 20px;
+  }
+  .inner-wrapper {
+    max-width: 350px;
+  }
+  .screen-container {
+    padding: 20px 15px;
+  }
+  .screen-container h2 {
+    font-size: 16px;
+  }
+  .screen-container img {
+    width: 14px;
+  }
+  .settings {
+    padding: 20px;
+  }
+  .characters-length p {
+    font-size: 14px;
+  }
+  .characters-length h3 {
+    font-size: 20px;
+  }
+  .range {
+    margin: 25px 0;
+  }
+  .selectors p {
+    margin: 0 0 0 15px;
+    font-size: 12px;
+  }
+  .strength {
+    padding: 20px 15px;
+  }
+  .strength p {
+    font-size: 13px;
+  }
+  .strength-bars p {
+    font-size: 16px;
+  }
+  .generate {
+    font-size: 13px;
+    padding: 15px;
+  }
+}
